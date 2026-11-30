@@ -1,0 +1,54 @@
+#include<iostream>
+using namespace std;
+class Tree{
+    public:
+    int data;
+    Tree* Left;
+    Tree* Right;
+    Tree(int val){
+        data = val;
+        Left = NULL;
+        Right = NULL;
+    }
+    int GetData(){
+        return data;
+    }
+    void Setdata(int val){
+        data = val;
+    }
+    Tree* GetLeft(){
+        return Left;
+    }
+    void SetLeft(Tree* left){
+        Left=left ;
+    }
+    Tree* GetRight(){
+        return Right;
+    }
+    void SetRight(Tree* right){
+        Right=right;
+    }
+    bool IsLeaf(){
+        return(Left == NULL && Right == NULL);
+    } 
+};
+void InsertNode(Tree*& root , int info){
+    if(root == NULL){
+        root = new Tree(info);
+        return;
+    }
+    if(info < root->GetData()){
+        Tree* Left = root->GetLeft();
+        InsertNode(Left, info);
+        root->SetLeft(Left);
+    }else{
+        Tree* right = root->GetRight();
+        InsertNode(right , info);
+        root->SetRight(right);
+    }
+
+}
+int main(){
+
+    return 0;
+}
