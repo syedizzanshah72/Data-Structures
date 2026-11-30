@@ -56,8 +56,14 @@ void PreOrder(Tree* treeNode){
 void InOrder(Tree* TreeNode){
     if(TreeNode == NULL)return;
     InOrder (TreeNode->GetLeft());
-    cout << TreeNode->GetData();
+    cout << TreeNode->GetData() << " ";
     InOrder(TreeNode->GetRight());
+}
+void PostOrder(Tree* TreeNode){
+    if(TreeNode == NULL)return;
+    PostOrder(TreeNode->GetLeft());
+    PostOrder(TreeNode->GetRight());
+    cout << TreeNode->GetData()<<" ";
 }
 int main(){
 
