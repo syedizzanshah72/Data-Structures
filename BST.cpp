@@ -53,7 +53,12 @@ void PreOrder(Tree* treeNode){
     PreOrder(treeNode->GetLeft());
     PreOrder(treeNode->GetRight());
 }
-
+void InOrder(Tree* TreeNode){
+    if(TreeNode == NULL)return;
+    InOrder (TreeNode->GetLeft());
+    cout << TreeNode->GetData();
+    InOrder(TreeNode->GetRight());
+}
 int main(){
 
     return 0;
