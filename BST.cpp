@@ -46,8 +46,14 @@ void InsertNode(Tree*& root , int info){
         InsertNode(right , info);
         root->SetRight(right);
     }
-
 }
+void PreOrder(Tree* treeNode){
+    if(treeNode == NULL)return;
+    cout << treeNode->GetData()<< "";
+    PreOrder(treeNode->GetLeft());
+    PreOrder(treeNode->GetRight());
+}
+
 int main(){
 
     return 0;
