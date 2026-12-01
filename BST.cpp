@@ -65,6 +65,13 @@ void PostOrder(Tree* TreeNode){
     PostOrder(TreeNode->GetRight());
     cout << TreeNode->GetData()<<" ";
 }
+Tree* FindMinimum(Tree* TreeNode){
+    if(TreeNode == NULL)return NULL;
+    while(TreeNode->GetLeft() != NULL){
+        TreeNode = TreeNode->GetLeft();
+    }
+    return TreeNode;
+}
 int main(){
 
     return 0;
